@@ -20,7 +20,10 @@ public class App {
     public static void main(String[] args) throws IOException {
         String regNo = System.getenv().getOrDefault("REG_NO", "unknown");
 
-        HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
+     int port = Integer.parseInt(
+    System.getenv().getOrDefault("APP_PORT", "8080")
+);
+HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
 
         server.createContext("/", ex -> send(ex, "/", 200,
                 "ShopCalc - RegNo: " + regNo + "\n"));
@@ -39,7 +42,7 @@ public class App {
         server.createContext("/metrics", App::metrics);
 
         server.start();
-        System.out.println("ShopCalc running on port 8080");
+        System.out.println("ShopCalc running on port " + port);
     }
 
     private static void calc(HttpExchange ex, String op) throws IOException {
